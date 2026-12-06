@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#100e0e" />
+    <meta name="color-scheme" content="dark" />
+    <title>MechaForge | Interactive 3D Truck Assembly</title>
+    <meta name="description" content="Scroll to build a heavy-duty truck, piece by piece, in interactive 3D." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MechaForge" />
+    <meta property="og:title" content="MechaForge | Interactive 3D Truck Assembly" />
+    <meta property="og:description" content="Scroll to build a heavy-duty truck, piece by piece, in interactive 3D." />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <main class="sequence" aria-label="Heavy truck assembly">
+      <div class="stage">
+        <canvas
+          id="truck"
+          role="img"
+          aria-label="An exploded heavy-duty truck. Scroll to assemble it, drag to orbit, and select a component to learn about it."
+        ></canvas>
+        <aside class="inspector" aria-live="polite" aria-label="Selected component" hidden>
+          <button class="inspector-close" type="button" data-close-inspector aria-label="Close component details">×</button>
+          <h2 data-part-name></h2>
+          <p data-part-description></p>
+          <button class="enter-cab" type="button" data-enter-cab hidden>Sit in the driver’s seat</button>
+          <p class="inspection-hint" data-part-hint></p>
+        </aside>
+        <button class="exit-cab" type="button" data-exit-cab hidden>Exit cab</button>
+        <div class="camera-cut" aria-hidden="true"></div>
+      </div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

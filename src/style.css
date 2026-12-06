@@ -1,0 +1,154 @@
+:root {
+  color-scheme: dark;
+  background: #100e0e;
+  scrollbar-width: none;
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root::-webkit-scrollbar {
+  display: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+}
+
+.sequence {
+  height: 565vh;
+  height: 565svh;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  isolation: isolate;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse at 52% 54%, #493a35 0%, #251e1d 51%, #100e0e 100%);
+}
+
+.stage::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background: radial-gradient(ellipse at 51% 48%, transparent 49%, #09060945 100%);
+}
+
+#truck {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.stage[data-cab] #truck {
+  touch-action: none;
+}
+
+.stage[data-dragging] #truck {
+  cursor: grabbing;
+}
+
+.camera-cut {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  background: #0a0a0b;
+  opacity: var(--camera-cut, 0);
+  pointer-events: none;
+}
+
+.inspector, .exit-cab {
+  position: absolute;
+  z-index: 3;
+  font: 400 1rem/1.5 system-ui, sans-serif;
+}
+
+.inspector {
+  left: clamp(1rem, 3vw, 3rem);
+  bottom: max(clamp(1rem, 3vw, 3rem), env(safe-area-inset-bottom));
+  width: min(25rem, calc(100% - 2rem));
+  padding: 1.15rem 1.4rem 1.1rem;
+  color: #f8f2ea;
+  border: 1px solid #ffffff31;
+  border-radius: 0.4rem;
+  background: #151414de;
+  box-shadow: 0 8px 36px #0006;
+  backdrop-filter: blur(17px);
+}
+
+.inspector h2 {
+  max-width: calc(100% - 1.1rem);
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 640;
+  line-height: 1.25;
+}
+
+.inspector p {
+  margin: 0.65rem 0 0;
+  font-size: 0.92rem;
+  color: #e3ded8;
+}
+
+.inspector .inspection-hint {
+  font-size: 0.77rem;
+  color: #b7afaa;
+}
+
+.inspector button, .exit-cab {
+  border: 1px solid #eee7e45c;
+  border-radius: 0.24rem;
+  color: #f8f2ea;
+  background: #151414dd;
+  cursor: pointer;
+}
+
+.inspector button:focus-visible, .exit-cab:focus-visible {
+  outline: 2px solid #ecb9a0;
+  outline-offset: 2px;
+}
+
+.inspector .inspector-close {
+  position: absolute;
+  top: 0.3rem;
+  right: 0.45rem;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  font-size: 1.3rem;
+}
+
+.enter-cab, .exit-cab {
+  min-height: 2.6rem;
+  padding: 0.52rem 0.9rem;
+  font-size: 0.88rem;
+}
+
+.inspector .enter-cab {
+  margin-top: 0.8rem;
+  background: #862c2c;
+}
+
+.exit-cab {
+  top: max(1rem, env(safe-area-inset-top));
+  right: 1rem;
+}
+
+@media (max-width: 640px) and (orientation: portrait) {
+  .sequence {
+    height: 460svh;
+  }
+}
